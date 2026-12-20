@@ -1,0 +1,52 @@
+{
+    "name": "pierotto/phpunit-deprecation-filter",
+    "description": "PHPUnit deprecation filter: fail on deprecated calls in your own code, ignore those inside third-party packages.",
+    "keywords": [
+        "phpunit",
+        "deprecation",
+        "testing",
+        "dev"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Petr Gala"
+        }
+    ],
+    "require": {
+        "php": ">=8.5",
+        "phpunit/phpunit": "^13.3"
+    },
+    "require-dev": {
+        "doctrine/deprecations": "^1.1",
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "symfony/deprecation-contracts": "^3.5",
+        "symfony/error-handler": "^8.1",
+        "symfony/filesystem": "^8.1",
+        "symfony/process": "^8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Pierotto\\PHPUnitDeprecationFilter\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Pierotto\\PHPUnitDeprecationFilter\\Tests\\": "tests/"
+        },
+        "exclude-from-classmap": [
+            "tests/Fixture/"
+        ]
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
