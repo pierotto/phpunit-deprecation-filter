@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" failOnDeprecation="true" displayDetailsOnTestsThatTriggerDeprecations="true">
+    <php>
+        <server name="DOCTRINE_DEPRECATIONS" value="trigger" force="true"/>
+        <server name="DOCTRINE_DEPRECATIONS_DEDUPLICATION" value="0" force="true"/>
+        <env name="DEPRECATION_FILTER_OWN_PACKAGES" value="acme/*, other/*"/>
+    </php>
+    <testsuites>
+        <testsuite name="all">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+    <source ignoreIndirectDeprecations="false" ignoreSuppressionOfDeprecations="true">
+        <include>
+            <directory>src</directory>
+        </include>
+        <deprecationTrigger>
+            <function>trigger_deprecation</function>
+            <method>Doctrine\Deprecations\Deprecation::trigger</method>
+            <method>Doctrine\Deprecations\Deprecation::triggerIfCalledFromOutside</method>
+        </deprecationTrigger>
+        <deprecationFilters>
+            <deprecationFilter className="Pierotto\PHPUnitDeprecationFilter\ThirdPartyDeprecationFilter"/>
+        </deprecationFilters>
+    </source>
+</phpunit>
