@@ -8,6 +8,8 @@ PHPUnit's `ignoreIndirectDeprecations` looks only at the direct caller. When you
 - a third-party package: ignored
 - unclear: reported
 
+Your Twig templates and Doctrine mappings make no call themselves, a library processes them. For these the filter looks at the file of the template or mapping instead of the caller: yours is reported, one from a third-party package is ignored.
+
 ## Installation
 
 Requires PHP 8.5 and PHPUnit 13.3.
@@ -66,3 +68,8 @@ composer require --dev pierotto/phpunit-deprecation-filter
 - Deprecated DQL is always reported, even when a library wrote the query. A query is parsed when it runs, often inside a paginator, so the stack does not show its author.
 - A deprecated class is reported only when it is first loaded. If a third-party package loads it before you do, your use stays hidden.
 - A package that Composer symlinks from a directory outside vendor counts as your own code.
+- A Twig template that is not a file, such as one rendered from a string, is always reported.
+- A deprecation that Twig reports while compiling your template is yours, even when an outdated third-party extension the template uses is to blame. The stack does not show which one it is.
+- A third-party template that marks itself with `{% deprecated %}` is judged by the template that includes or extends it. Rendered from PHP, it is always reported, because the stack does not show reliably who chose it.
+- An attribute mapping belongs to the entity class, even when the deprecated part comes from a third-party trait. An XML mapping belongs to its file, except for a deprecated default ID generator, which is judged by the entity class.
+- Twig reports most deprecations while it compiles a template and Doctrine while it reads a mapping. When the test cache already holds the result, there is nothing to report.
