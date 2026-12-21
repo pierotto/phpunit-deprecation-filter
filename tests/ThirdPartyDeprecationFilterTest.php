@@ -51,6 +51,20 @@ final class ThirdPartyDeprecationFilterTest extends TestCase
         yield 'our call after the same one of a third party' => ['testThirdPartyCallBeforeOurs'];
         yield 'deprecated class we load' => ['testOldClassLoadedByUs'];
         yield 'deprecated class we load through DebugClassLoader' => ['testOldClassLoadedByUsThroughDebugClassLoader'];
+        yield 'our template a third party renders' => ['testOurTemplate'];
+        yield 'template of our own package' => ['testOwnPackageTemplate'];
+        yield 'our template inside a third-party tag' => ['testOurTemplateInThirdPartyTag'];
+        yield 'deprecated node in our template the message does not name' => ['testOldNodeInOurTemplate'];
+        yield 'template without a file' => ['testStringTemplate'];
+        yield 'call from our running template' => ['testOurRunningTemplate'];
+        yield 'call from our cached template' => ['testOurCachedTemplate'];
+        yield 'PHP deprecation in our template' => ['testPhpDeprecationInOurTemplate'];
+        yield 'deprecated third-party template our template includes' => ['testOurTemplateIncludesDeprecatedOne'];
+        yield 'deprecated third-party template rendered by a third party' => ['testDeprecatedTemplate'];
+        yield 'mapping of our entity' => ['testOurEntity'];
+        yield 'mapping of an entity of our own package' => ['testOwnPackageEntity'];
+        yield 'ID generator of our entity' => ['testOurEntityIdGenerator'];
+        yield 'our XML mapping of a third-party class' => ['testOurXmlMapping'];
     }
 
     #[DataProvider('provideIgnored')]
@@ -72,6 +86,16 @@ final class ThirdPartyDeprecationFilterTest extends TestCase
         yield 'PHP deprecation in third-party code' => ['testPhpDeprecationInThirdPartyCode'];
         yield 'deprecated class a third party loads' => ['testOldClassLoadedByThirdParty'];
         yield 'deprecated class a third party loads through DebugClassLoader' => ['testOldClassLoadedByThirdPartyThroughDebugClassLoader'];
+        yield 'third-party template' => ['testThirdPartyTemplate'];
+        yield 'third-party template inside a third-party tag' => ['testThirdPartyTemplateInThirdPartyTag'];
+        yield 'deprecated call of a third-party tag in our template' => ['testThirdPartyTagInOurTemplate'];
+        yield 'call from a running third-party template' => ['testThirdPartyRunningTemplate'];
+        yield 'call from a cached third-party template' => ['testThirdPartyCachedTemplate'];
+        yield 'PHP deprecation in a cached third-party template' => ['testPhpDeprecationInThirdPartyCachedTemplate'];
+        yield 'deprecated template a third-party template includes' => ['testThirdPartyTemplateIncludesDeprecatedOne'];
+        yield 'mapping of a third-party entity' => ['testThirdPartyEntity'];
+        yield 'ID generator of a third-party entity' => ['testThirdPartyEntityIdGenerator'];
+        yield 'third-party XML mapping' => ['testThirdPartyXmlMapping'];
     }
 
     public function testPackageIsThirdPartyUntilConfiguredAsOwn(): void
