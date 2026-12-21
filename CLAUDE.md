@@ -13,7 +13,7 @@ Public Composer package with a single PHPUnit deprecation filter. Behaviour and 
 
 ## Commands
 
-There is no CI on pull requests. Run everything locally before opening one; PHP runs in Docker only:
+CI runs the tests, PHPStan and the coding standard on every pull request, with the oldest and the newest supported PHPUnit. Run them locally before opening one; PHP runs in Docker only:
 
 ```bash
 docker build -t phpunit-deprecation-filter-php .
